@@ -1,0 +1,2 @@
+- bindmount
+- docker -v myvolume:/var/lib/mysql
