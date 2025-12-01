@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  frontend:
+    image: frontend:v4
+    container_name: frontend_side
+    ports:
+      - "5173:5173"
+    depends_on:
+      - mongodb
+    networks:
+      - appnet
+
+  backend:
+    image: backend:v4
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongodb
+    networks:
+      - appnet
+
+  mongodb:
+    image: mongodb/mongodb-community-server:7.0.26-rc0-ubi8
+    container_name: mongodbb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/var/lib/mongodb
+    networks:
+      - appnet
+
+volumes:
+  mongo_data:
+
+networks:
+  appnet:

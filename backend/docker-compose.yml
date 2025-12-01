@@ -1,0 +1,8 @@
+version: "3.9"
+
+services:
+  backend:
+    build: .
+    container_name: backend_server
+    ports:
+        - "2002:5000"
